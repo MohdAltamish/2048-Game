@@ -66,6 +66,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const isPlay = pathname === '/play';
   const isModes = pathname === '/';
   const isStats = pathname === '/stats';
+  const isPoki = pathname === '/poki';
+
+  if (isPoki) {
+    return (
+      <div className="min-h-screen flex flex-col bg-surface text-on-surface transition-colors duration-200">
+        {children}
+      </div>
+    );
+  }
 
   const handleNewGame = () => {
     startNewGame(activeMode);
@@ -263,6 +272,72 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Main Route Content */}
       <div className="flex-1 flex flex-col pb-[72px] md:pb-0">{children}</div>
+
+      {/* Main App Footer (full studio & owner links) */}
+      <footer className="hidden md:block border-t border-outline-variant bg-surface-low">
+        <div className="max-w-[1120px] mx-auto px-8 py-4 flex flex-wrap items-center justify-between gap-3 text-xs text-on-surface-variant">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span>
+              By{' '}
+              <a
+                href="https://www.linkedin.com/company/zoryx-studios"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-on-surface hover:text-primary underline decoration-outline-variant underline-offset-2"
+              >
+                Zoryx Studios
+              </a>
+            </span>
+            <a
+              href="https://zoryx-studios.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-primary font-medium"
+            >
+              Website
+            </a>
+            <a
+              href="https://github.com/MohdAltamish/2048-Game"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-primary font-medium"
+            >
+              Repo
+            </a>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span>
+              Owner:{' '}
+              <strong className="text-on-surface font-semibold">
+                Mohd Altamish
+              </strong>
+            </span>
+            <a
+              href="https://www.linkedin.com/in/mohd-altamish/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-primary font-medium"
+            >
+              LinkedIn
+            </a>
+            <a
+              href="https://github.com/MohdAltamish"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-primary font-medium"
+            >
+              GitHub
+            </a>
+            <Link
+              href="/privacy"
+              className="hover:text-primary font-medium underline decoration-outline-variant underline-offset-2"
+            >
+              Privacy Policy
+            </Link>
+          </div>
+        </div>
+      </footer>
 
       {/* Mobile Fixed Bottom Navigation (56px height) */}
       <nav

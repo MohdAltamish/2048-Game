@@ -480,10 +480,34 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     try {
       await signInWithGoogle();
     } catch (err) {
-      const message =
-        err instanceof Error ? err.message : 'Unable to sign in right now.';
-      if (!message.includes('popup-closed-by-user')) {
-        setAuthError('Sign-in failed. Please allow popups and try again.');
+      console.error('Google sign-in failed:', err);
+      const code =
+        typeof err === 'object' && err !== null && 'code' in err
+          ? String((err as { code?: unknown }).code ?? '')
+          : '';
+      if (
+        code === 'auth/popup-closed-by-user' ||
+        code === 'auth/cancelled-popup-request'
+      ) {
+        return;
+      }
+      if (code === 'auth/unauthorized-domain') {
+        const host =
+          typeof window !== 'undefined' ? window.location.hostname : 'this domain';
+        setAuthError(
+          `Domain "${host}" is not authorized in Firebase Auth. Add it under Authentication → Settings → Authorized domains.`
+        );
+      } else if (code === 'auth/popup-blocked') {
+        setAuthError(
+          'Browser blocked the sign-in popup. Allow popups for this site and try again.'
+        );
+      } else if (code === 'auth/operation-not-allowed') {
+        setAuthError(
+          'Google sign-in is disabled in Firebase Console. Enable it under Authentication → Sign-in method.'
+        );
+      } else {
+        const detail = code || (err instanceof Error ? err.message : 'unknown error');
+        setAuthError(`Sign-in failed (${detail}). Please try again.`);
       }
     } finally {
       setAuthBusy(false);
