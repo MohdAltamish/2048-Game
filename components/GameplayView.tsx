@@ -365,7 +365,7 @@ export function GameplayView() {
         className="lg:col-span-7 flex flex-col items-center gap-3 md:gap-4"
       >
         {/* Desktop Board Header */}
-        <div className="hidden lg:flex w-full max-w-[480px] items-center justify-between gap-3">
+        <div className="hidden lg:flex w-full max-w-[520px] items-center justify-between gap-3">
           <div className="flex items-baseline gap-3 min-w-0">
             <h1 className="font-headline text-[28px] leading-[34px] font-bold tracking-[-0.5px] text-on-surface truncate">
               {modeCfg.label}
@@ -430,14 +430,14 @@ export function GameplayView() {
           )}
         </AnimatePresence>
 
-        {/* Square Game Board Container */}
+        {/* Square Game Board Container — Recessed Tray */}
         <div
           onPointerDown={handlePointerDown}
           onPointerUp={handlePointerUp}
           onPointerCancel={() => {
             touchStartRef.current = null;
           }}
-          className="relative w-full max-w-[358px] sm:max-w-[420px] md:max-w-[480px] aspect-square bg-surface-high border-2 border-on-surface rounded-[12px] p-2 sm:p-3 touch-none select-none"
+          className="relative w-full max-w-[358px] sm:max-w-[420px] md:max-w-[520px] aspect-square bg-surface-high border-2 border-on-surface rounded-[18px] p-2 sm:p-2.5 shadow-[0_14px_34px_-12px_rgba(0,0,0,0.22),inset_0_1px_0_rgba(255,255,255,0.45)] touch-none select-none"
         >
           <div className="relative w-full h-full">
             {/* Background empty cells grid */}
@@ -449,13 +449,13 @@ export function GameplayView() {
               }}
             >
               {Array.from({ length: gridSize * gridSize }).map((_, i) => (
-                <div key={i} className="p-1">
-                  <div className="w-full h-full bg-surface-container rounded-[4px]" />
+                <div key={i} className="p-[5px]">
+                  <div className="w-full h-full bg-surface-container/90 border border-outline-variant/55 rounded-[10px] shadow-[inset_0_2px_5px_rgba(0,0,0,0.055)]" />
                 </div>
               ))}
             </div>
 
-            {/* Foreground animated tiles */}
+            {/* Foreground animated tiles — pixel-aligned ceramic style */}
             <div className="absolute inset-0">
               {currentGame.tiles.map((tile) => {
                 const isSelectedSwap =
@@ -467,6 +467,7 @@ export function GameplayView() {
                 const isTargetTile = tile.value >= modeCfg.targetTile;
                 const isInteractiveTile =
                   powerMode === 'swap' || isClearCandidate;
+                const isHighTile = tile.value >= 128;
 
                 return (
                   <div
@@ -484,13 +485,17 @@ export function GameplayView() {
                       opacity: isDimmed ? 0.35 : 1,
                     }}
                   >
-                    <div className="w-full h-full p-1">
+                    <div className="w-full h-full p-[5px]">
                       <button
                         type="button"
                         disabled={!isInteractiveTile}
                         onClick={() => handleTileClick(tile.id, tile.value)}
                         aria-label={`Tile ${tile.value}`}
-                        className={`w-full h-full rounded-[4px] flex items-center justify-center font-tile font-bold tabular-nums leading-none tracking-[-0.5px] transition-shadow duration-120 ${getTileColorClasses(
+                        className={`w-full h-full rounded-[10px] flex items-center justify-center font-tile font-extrabold tabular-nums leading-none tracking-[-0.02em] border transition-shadow duration-120 ${
+                          isHighTile
+                            ? 'border-black/15 dark:border-white/20 shadow-[0_4px_0_rgba(0,0,0,0.16),0_8px_18px_-6px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.42)]'
+                            : 'border-black/10 dark:border-white/12 shadow-[0_3px_0_rgba(0,0,0,0.09),0_6px_12px_-6px_rgba(0,0,0,0.14),inset_0_1px_0_rgba(255,255,255,0.65)]'
+                        } ${getTileColorClasses(
                           tile.value
                         )} ${getTileFontClass(tile.value, gridSize)} ${
                           tile.isNew
@@ -662,9 +667,9 @@ export function GameplayView() {
       >
         {/* Desktop Score & Best Cards */}
         <div className="hidden lg:grid grid-cols-2 gap-4">
-          <article className="bg-surface-lowest border border-outline-variant rounded-[8px] p-4 flex flex-col gap-1">
+          <article className="bg-surface-lowest border-2 border-outline-variant rounded-[14px] p-4 shadow-sm flex flex-col gap-1">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="font-label text-xs font-semibold uppercase tracking-[0.5px] text-on-surface-variant">
+              <h2 className="font-label text-[11px] font-bold uppercase tracking-[0.08em] text-on-surface-variant">
                 Score
               </h2>
               <AnimatePresence mode="popLayout">
@@ -682,16 +687,16 @@ export function GameplayView() {
                 )}
               </AnimatePresence>
             </div>
-            <p className="font-metric text-[24px] leading-[28px] font-bold tracking-[-0.5px] tabular-nums text-on-surface">
+            <p className="font-metric text-[28px] leading-[32px] font-extrabold tracking-[-0.6px] tabular-nums text-on-surface">
               {currentGame.score.toLocaleString()}
             </p>
           </article>
 
-          <article className="bg-surface-lowest border border-outline-variant rounded-[8px] p-4 flex flex-col gap-1">
-            <h2 className="font-label text-xs font-semibold uppercase tracking-[0.5px] text-on-surface-variant">
+          <article className="bg-surface-lowest border-2 border-primary/40 rounded-[14px] p-4 shadow-sm flex flex-col gap-1">
+            <h2 className="font-label text-[11px] font-bold uppercase tracking-[0.08em] text-primary">
               Best
             </h2>
-            <p className="font-metric text-[24px] leading-[28px] font-bold tracking-[-0.5px] tabular-nums text-on-surface">
+            <p className="font-metric text-[28px] leading-[32px] font-extrabold tracking-[-0.6px] tabular-nums text-primary">
               {bestForMode.toLocaleString()}
             </p>
           </article>
@@ -700,7 +705,7 @@ export function GameplayView() {
         {/* Power-Ups Panel (Desktop full panel, Mobile compact 3-button dock) */}
         <section
           aria-label="Power-ups"
-          className="lg:bg-surface-lowest lg:border lg:border-outline-variant lg:rounded-[8px] lg:p-6 flex flex-col gap-4"
+          className="lg:bg-surface-lowest lg:border-2 lg:border-outline-variant lg:rounded-[14px] lg:p-5 lg:shadow-sm flex flex-col gap-4"
         >
           <div className="hidden lg:flex items-center justify-between gap-2">
             <h2 className="font-title text-base font-semibold text-on-surface">

@@ -86,9 +86,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const streakLabel = `${dailyProgress.streak}d Streak`;
 
   return (
-    <div className="min-h-screen flex flex-col bg-surface text-on-surface transition-colors duration-200">
+    <div className="relative min-h-screen flex flex-col bg-surface text-on-surface transition-colors duration-200 overflow-x-hidden">
+      {/* Subtle Ambient Depth Backdrop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 overflow-hidden"
+      >
+        <div className="absolute -top-36 -left-28 w-[420px] h-[420px] rounded-full bg-primary/8 blur-[95px]" />
+        <div className="absolute -bottom-36 -right-28 w-[460px] h-[460px] rounded-full bg-tertiary/8 blur-[105px]" />
+      </div>
+
       {/* Desktop Header */}
-      <header className="hidden md:block sticky top-0 z-20 bg-surface border-b border-outline-variant">
+      <header className="hidden md:block sticky top-0 z-20 bg-surface/90 backdrop-blur-md border-b border-outline-variant">
         <div className="max-w-[1120px] mx-auto px-8 h-[68px] flex items-center justify-between gap-6">
           <Link
             href="/"
