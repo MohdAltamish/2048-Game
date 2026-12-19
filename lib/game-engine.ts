@@ -1,4 +1,4 @@
-// Pure 2048 Studio game engine with seeded PRNG for Daily Challenge and stable tile IDs
+// Pure 2048 Fusion game engine with seeded PRNG for Daily Challenge and stable tile IDs
 
 import {
   Direction,

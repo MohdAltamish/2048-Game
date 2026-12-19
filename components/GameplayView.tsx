@@ -290,8 +290,8 @@ export function GameplayView() {
   const handleShareResult = async () => {
     const label =
       currentGame.mode === 'daily'
-        ? `2048 Studio Daily #${currentGame.dailyNumber ?? dailyInfo.dailyNumber}`
-        : `2048 Studio (${modeCfg.shortLabel})`;
+        ? `2048 Fusion Daily #${currentGame.dailyNumber ?? dailyInfo.dailyNumber}`
+        : `2048 Fusion (${modeCfg.shortLabel})`;
     const text = `${label}\nScore: ${currentGame.score.toLocaleString()} | Max Tile: ${maxTile} | Moves: ${currentGame.moves}`;
     try {
       await navigator.clipboard.writeText(text);

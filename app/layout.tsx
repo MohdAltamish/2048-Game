@@ -26,18 +26,18 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: '2048 Studio — Tactile Puzzle Game',
+  title: '2048 Fusion — Tactile Puzzle Game',
   description:
     'A modern, tactile 2048 puzzle studio with Daily Challenges, Classic 4×4, 3×3 Sprint, 5×5 Marathon, Time Attack, power-ups, and personal leaderboard stats.',
   openGraph: {
-    title: '2048 Studio',
+    title: '2048 Fusion',
     description:
       'Play Classic 4×4, 3×3 Sprint, 5×5 Marathon, Time Attack, and today’s seeded Daily Challenge.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: '2048 Studio',
+    title: '2048 Fusion',
     description:
       'Play Classic 4×4, 3×3 Sprint, 5×5 Marathon, Time Attack, and today’s seeded Daily Challenge.',
   },

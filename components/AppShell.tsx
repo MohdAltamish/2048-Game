@@ -89,7 +89,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               2048
             </span>
             <span className="font-headline text-[20px] font-bold tracking-[-0.2px] text-on-surface">
-              Studio
+              Fusion
             </span>
           </Link>
 
@@ -199,7 +199,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             2048
           </span>
           <span className="font-headline text-[18px] font-bold tracking-[-0.2px] text-on-surface">
-            Studio
+            Fusion
           </span>
         </Link>
 

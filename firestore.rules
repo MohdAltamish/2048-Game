@@ -199,7 +199,7 @@ service cloud.firestore {
     // Public non-PII player profiles & overall leaderboard
     match /players/{uid} {
       allow get: if isValidId(uid);
-      allow list: if resource.data.bestScore is number && resource.data.bestScore >= 0;
+      allow list: if request.query.limit != null && request.query.limit <= 100;
       allow create: if isValidId(uid)
         && isOwner(uid)
         && isValidPlayerProfile(incoming(), uid)
