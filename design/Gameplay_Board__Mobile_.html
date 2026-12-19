@@ -1,0 +1,300 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gameplay Board (Mobile) — 2048 Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b678fd22fbe5c015===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'tile-2': '#FFFFFF',
+        'on-tile-2': '#373229',
+        'tile-4': '#F6ECE2',
+        'on-tile-4': '#373229',
+        'tile-8': '#FFDBCF',
+        'on-tile-8': '#370E01',
+        'tile-16': '#E4997F',
+        'on-tile-16': '#370E01',
+        'tile-32': '#C57F67',
+        'on-tile-32': '#1E1B17',
+        'tile-64': '#8B4F3A',
+        'on-tile-64': '#FFF7F5',
+        'tile-128': '#D1E5F9',
+        'on-tile-128': '#081D2C',
+        'tile-256': '#9AADC1',
+        'on-tile-256': '#081D2C',
+        'tile-512': '#4E6172',
+        'on-tile-512': '#F6F9FF',
+        'tile-1024': '#4C6557',
+        'on-tile-1024': '#E6FFEE',
+        'tile-2048': '#373229',
+        'on-tile-2048': '#FFF8F2',
+        'light-primary': '#8B4F3A',
+        'light-on-primary': '#FFF7F5',
+        'light-primary-container': '#F3A68C',
+        'light-on-primary-container': '#5A2815',
+        'light-secondary': '#4E6172',
+        'light-on-secondary': '#F6F9FF',
+        'light-secondary-container': '#D1E5F9',
+        'light-on-secondary-container': '#415464',
+        'light-tertiary': '#4C6557',
+        'light-on-tertiary': '#E6FFEE',
+        'light-tertiary-container': '#DBF8E5',
+        'light-on-tertiary-container': '#476052',
+        'light-error': '#A83836',
+        'light-on-error': '#FFF7F6',
+        'light-error-container': '#FA746F',
+        'light-on-error-container': '#6E0A12',
+        'light-background': '#FFF8F2',
+        'light-on-background': '#373229',
+        'light-surface': '#FFF8F2',
+        'light-surface-dim': '#E2D9CC',
+        'light-surface-bright': '#FFF8F2',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FBF2E9',
+        'light-surface-container': '#F6ECE2',
+        'light-surface-container-high': '#F0E7DC',
+        'light-surface-container-highest': '#EBE1D4',
+        'light-on-surface': '#373229',
+        'light-surface-variant': '#EBE1D4',
+        'light-on-surface-variant': '#655E54',
+        'light-outline': '#817A6F',
+        'light-outline-variant': '#BAB1A5',
+        'light-inverse-surface': '#100E0A',
+        'light-inverse-on-surface': '#A29C95',
+        'light-inverse-primary': '#F3A68C',
+        'dark-primary': '#F9B7A1',
+        'dark-on-primary': '#603425',
+        'dark-primary-container': '#764635',
+        'dark-on-primary-container': '#FFDCD0',
+        'dark-secondary': '#B5C9DD',
+        'dark-on-secondary': '#2F4252',
+        'dark-secondary-container': '#2A3D4D',
+        'dark-on-secondary-container': '#AEC2D5',
+        'dark-tertiary': '#E8FFEF',
+        'dark-on-tertiary': '#4C6457',
+        'dark-tertiary-container': '#D6F2E0',
+        'dark-on-tertiary-container': '#435C4F',
+        'dark-error': '#FA746F',
+        'dark-on-error': '#490006',
+        'dark-error-container': '#871F21',
+        'dark-on-error-container': '#FF9993',
+        'dark-background': '#100E0A',
+        'dark-on-background': '#EEE4D7',
+        'dark-surface': '#100E0A',
+        'dark-surface-dim': '#100E0A',
+        'dark-surface-bright': '#302B23',
+        'dark-surface-container-lowest': '#000000',
+        'dark-surface-container-low': '#16130E',
+        'dark-surface-container': '#1D1913',
+        'dark-surface-container-high': '#231F18',
+        'dark-surface-container-highest': '#2A251D',
+        'dark-on-surface': '#EEE4D7',
+        'dark-surface-variant': '#2A251D',
+        'dark-on-surface-variant': '#B2AA9E',
+        'dark-outline': '#7C746A',
+        'dark-outline-variant': '#4D473E',
+        'dark-inverse-surface': '#FFF8F2',
+        'dark-inverse-on-surface': '#59544F',
+        'dark-inverse-primary': '#845241',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+        'page-margin-desktop': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'tile': ['"Geist Mono"', 'sans-serif'],
+        'metric': ['"Geist Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'tile-lg': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'tile-md': ['24px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'tile-sm': ['18px', { lineHeight: '22px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'metric-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'metric-sm': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'tile-slide': '100ms',
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'tile-slide': '0ms',
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'tile-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs bg-light-primary text-light-on-primary rounded-sm font-tile text-metric-sm tabular-nums">2048</span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Studio</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs bg-light-tertiary text-light-on-tertiary rounded-full uppercase">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">4×4 Classic</span>
+          </span>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" id="btn-new-game" aria-label="Restart game" class="inline-flex items-center justify-center w-[40px] h-[40px] bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">refresh</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Gameplay Content -->
+    <main class="flex-1 flex flex-col justify-between gap-gutter-md px-page-margin pt-gutter-md pb-24">
+
+      <!-- Score & Best HUD -->
+      <section aria-label="Score summary" class="grid grid-cols-2 gap-gutter-sm">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-xs">
+          <header class="flex items-center justify-between gap-gutter-xs">
+            <h2 data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">SCORE</h2>
+            <span data-design-text-token="metric-sm" class="font-metric text-metric-sm tabular-nums text-light-tertiary">+128</span>
+          </header>
+          <div>
+            <p id="score-value" data-design-text-token="metric-lg" class="font-metric text-metric-lg tabular-nums text-light-on-surface">14,820</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-xs">
+          <header class="flex items-center justify-between gap-gutter-xs">
+            <h2 data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">BEST</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">142 moves</span>
+          </header>
+          <div>
+            <p id="best-value" data-design-text-token="metric-lg" class="font-metric text-metric-lg tabular-nums text-light-on-surface">42,860</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- 4x4 Game Board -->
+      <section aria-label="2048 game board" class="flex flex-col items-center gap-gutter-sm">
+        <div id="board-grid" class="w-full max-w-[358px] aspect-square bg-light-surface-container-high border-2 border-light-on-surface rounded-md p-gutter-sm grid grid-cols-4 grid-rows-4 gap-gutter-sm">
+          <!-- Row 1 -->
+          <div class="bg-tile-1024 text-on-tile-1024 border border-light-on-surface rounded-sm flex items-center justify-center font-tile text-tile-md tabular-nums">1024</div>
+          <div class="bg-tile-512 text-on-tile-512 border border-light-outline-variant rounded-sm flex items-center justify-center font-tile text-tile-md tabular-nums">512</div>
+          <div class="bg-tile-128 text-on-tile-128 border border-light-outline-variant rounded-sm flex items-center justify-center font-tile text-tile-md tabular-nums">128</div>
+          <div class="bg-tile-32 text-on-tile-32 border border-light-outline-variant rounded-sm flex items-center justify-center font-tile text-tile-lg tabular-nums">32</div>
+          <!-- Row 2 -->
+          <div class="bg-tile-256 text-on-tile-256 border border-light-outline-variant rounded-sm flex items-center justify-center font-tile text-tile-md tabular-nums">256</div>
+          <div class="bg-tile-64 text-on-tile-64 border border-light-outline-variant rounded-sm flex items-center justify-center font-tile text-tile-lg tabular-nums">64</div>
+          <div class="bg-tile-16 text-on-tile-16 border border-light-outline-variant rounded-sm flex items-center justify-center font-tile text-tile-lg tabular-nums">16</div>
+          <div class="bg-tile-4 text-on-tile-4 border border-light-outline-variant rounded-sm flex items-center justify-center font-tile text-tile-lg tabular-nums">4</div>
+          <!-- Row 3 -->
+          <div class="bg-tile-16 text-on-tile-16 border border-light-outline-variant rounded-sm flex items-center justify-center font-tile text-tile-lg tabular-nums">16</div>
+          <div class="bg-tile-8 text-on-tile-8 border border-light-outline-variant rounded-sm flex items-center justify-center font-tile text-tile-lg tabular-nums">8</div>
+          <div class="bg-tile-2 text-on-tile-2 border border-light-outline-variant rounded-sm flex items-center justify-center font-tile text-tile-lg tabular-nums">2</div>
+          <div class="bg-light-surface-container rounded-sm"></div>
+          <!-- Row 4 -->
+          <div class="bg-tile-4 text-on-tile-4 border border-light-outline-variant rounded-sm flex items-center justify-center font-tile text-tile-lg tabular-nums">4</div>
+          <div class="bg-tile-2 text-on-tile-2 border border-light-outline-variant rounded-sm flex items-center justify-center font-tile text-tile-lg tabular-nums">2</div>
+          <div class="bg-light-surface-container rounded-sm"></div>
+          <div class="bg-light-surface-container rounded-sm"></div>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-center">Swipe any direction to merge matching tiles.</p>
+      </section>
+
+      <!-- Power-Up Dock -->
+      <section aria-label="Power-ups" class="grid grid-cols-3 gap-gutter-sm">
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="relative inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm min-h-[44px] bg-light-secondary text-light-on-secondary border border-light-secondary rounded font-label hover:bg-light-on-secondary-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">undo</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Undo</span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[20px] h-[20px] px-gutter-xs bg-light-surface-container-lowest text-light-on-surface rounded-full font-metric tabular-nums">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">2</span>
+          </span>
+        </button>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm min-h-[44px] bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded font-label hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">swap_horiz</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Swap</span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[20px] h-[20px] px-gutter-xs bg-light-primary text-light-on-primary rounded-full font-metric tabular-nums">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">1</span>
+          </span>
+        </button>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm min-h-[44px] bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded font-label hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">backspace</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Clear</span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[20px] h-[20px] px-gutter-xs bg-light-primary text-light-on-primary rounded-full font-metric tabular-nums">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">1</span>
+          </span>
+        </button>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-page-margin py-gutter-xs">
+      <div class="grid grid-cols-3 gap-gutter-sm">
+        <a href="../gameplay-mobile/GameplayMobile.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded bg-light-surface-variant text-light-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">grid_view</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Play</span>
+        </a>
+        <a href="../home-mobile/HomeMobile.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">apps</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Modes</span>
+        </a>
+        <a href="../stats-mobile/StatsMobile.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">leaderboard</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Stats</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>

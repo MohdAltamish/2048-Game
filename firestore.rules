@@ -1,0 +1,237 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable hardened primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isVerifiedUser() && request.auth.uid == uid;
+    }
+
+    function isValidScore(val) {
+      return val is number && val >= 0 && val <= 10000000;
+    }
+
+    function isValidTile(val) {
+      return val is number && val >= 0 && val <= 1048576;
+    }
+
+    function isValidCount(val) {
+      return val is number && val >= 0 && val <= 100000;
+    }
+
+    function isValidUserAccount(data, uid) {
+      return data.keys().hasAll(['uid', 'soundEnabled', 'theme', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'soundEnabled', 'theme', 'lastDailyDate', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == uid && isValidId(data.uid)
+        && (!('email' in data) || (data.email is string && data.email.size() <= 200))
+        && data.soundEnabled is bool
+        && data.theme is string && (data.theme == 'light' || data.theme == 'dark')
+        && (!('lastDailyDate' in data) || (data.lastDailyDate is string && data.lastDailyDate.size() <= 20))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPlayerProfile(data, uid) {
+      return data.keys().hasAll([
+          'uid',
+          'displayName',
+          'photoURL',
+          'bestScore',
+          'highestTile',
+          'totalGames',
+          'totalWins',
+          'dailyStreak',
+          'bestClassic',
+          'bestSprint',
+          'bestMarathon',
+          'bestTimeAttack',
+          'bestDaily',
+          'bestClassicTile',
+          'bestSprintTile',
+          'bestMarathonTile',
+          'bestTimeAttackTile',
+          'bestDailyTile',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'displayName',
+          'photoURL',
+          'bestScore',
+          'highestTile',
+          'totalGames',
+          'totalWins',
+          'dailyStreak',
+          'bestClassic',
+          'bestSprint',
+          'bestMarathon',
+          'bestTimeAttack',
+          'bestDaily',
+          'bestClassicTile',
+          'bestSprintTile',
+          'bestMarathonTile',
+          'bestTimeAttackTile',
+          'bestDailyTile',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.uid is string && data.uid == uid && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 40
+        && data.photoURL is string && data.photoURL.size() <= 500
+        && isValidScore(data.bestScore)
+        && isValidTile(data.highestTile)
+        && isValidCount(data.totalGames)
+        && isValidCount(data.totalWins)
+        && data.dailyStreak is number && data.dailyStreak >= 0 && data.dailyStreak <= 10000
+        && isValidScore(data.bestClassic)
+        && isValidScore(data.bestSprint)
+        && isValidScore(data.bestMarathon)
+        && isValidScore(data.bestTimeAttack)
+        && isValidScore(data.bestDaily)
+        && isValidTile(data.bestClassicTile)
+        && isValidTile(data.bestSprintTile)
+        && isValidTile(data.bestMarathonTile)
+        && isValidTile(data.bestTimeAttackTile)
+        && isValidTile(data.bestDailyTile)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGameRun(data, uid) {
+      return data.keys().hasAll([
+          'ownerId',
+          'mode',
+          'score',
+          'maxTile',
+          'moves',
+          'won',
+          'durationSec',
+          'dailyNumber',
+          'completedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'mode',
+          'score',
+          'maxTile',
+          'moves',
+          'won',
+          'durationSec',
+          'dailyNumber',
+          'completedAt'
+        ])
+        && data.ownerId is string && data.ownerId == uid && isValidId(data.ownerId)
+        && data.mode is string && (
+          data.mode == 'classic'
+          || data.mode == 'sprint'
+          || data.mode == 'marathon'
+          || data.mode == 'time_attack'
+          || data.mode == 'daily'
+        )
+        && isValidScore(data.score)
+        && isValidTile(data.maxTile)
+        && data.moves is number && data.moves >= 1 && data.moves <= 100000
+        && data.won is bool
+        && data.durationSec is number && data.durationSec >= 1 && data.durationSec <= 86400
+        && data.dailyNumber is number && data.dailyNumber >= 0 && data.dailyNumber <= 100000
+        && data.completedAt is timestamp;
+    }
+
+    // Private user account data (PII isolated)
+    match /users/{uid} {
+      allow get: if isValidId(uid) && isOwner(uid);
+      allow list: if false;
+      allow create: if isValidId(uid)
+        && isOwner(uid)
+        && isValidUserAccount(incoming(), uid)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(uid)
+        && isOwner(uid)
+        && isValidUserAccount(incoming(), uid)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'soundEnabled', 'theme', 'lastDailyDate', 'updatedAt']);
+      allow delete: if isValidId(uid) && isOwner(uid);
+
+      // Private completed game runs belonging to the user
+      match /runs/{runId} {
+        allow get: if isValidId(uid) && isValidId(runId) && isOwner(uid);
+        allow list: if isValidId(uid) && isOwner(uid) && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(uid)
+          && isValidId(runId)
+          && isOwner(uid)
+          && isValidGameRun(incoming(), uid)
+          && incoming().completedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(uid));
+        allow update: if false;
+        allow delete: if isValidId(uid) && isValidId(runId) && isOwner(uid);
+      }
+    }
+
+    // Public non-PII player profiles & overall leaderboard
+    match /players/{uid} {
+      allow get: if isValidId(uid);
+      allow list: if resource.data.bestScore is number && resource.data.bestScore >= 0;
+      allow create: if isValidId(uid)
+        && isOwner(uid)
+        && isValidPlayerProfile(incoming(), uid)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(uid)
+        && isOwner(uid)
+        && isValidPlayerProfile(incoming(), uid)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName',
+          'photoURL',
+          'bestScore',
+          'highestTile',
+          'totalGames',
+          'totalWins',
+          'dailyStreak',
+          'bestClassic',
+          'bestSprint',
+          'bestMarathon',
+          'bestTimeAttack',
+          'bestDaily',
+          'bestClassicTile',
+          'bestSprintTile',
+          'bestMarathonTile',
+          'bestTimeAttackTile',
+          'bestDailyTile',
+          'updatedAt'
+        ]);
+      allow delete: if isValidId(uid) && isOwner(uid);
+    }
+  }
+}

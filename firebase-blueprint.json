@@ -1,0 +1,202 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private user account settings and PII stored strictly for the owner.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "soundEnabled": {
+          "type": "boolean"
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark"]
+        },
+        "lastDailyDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "soundEnabled", "theme", "createdAt", "updatedAt"]
+    },
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Public, non-PII player stats card displayed on the overall interactive leaderboard.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "bestScore": {
+          "type": "number"
+        },
+        "highestTile": {
+          "type": "number"
+        },
+        "totalGames": {
+          "type": "number"
+        },
+        "totalWins": {
+          "type": "number"
+        },
+        "dailyStreak": {
+          "type": "number"
+        },
+        "bestClassic": {
+          "type": "number"
+        },
+        "bestSprint": {
+          "type": "number"
+        },
+        "bestMarathon": {
+          "type": "number"
+        },
+        "bestTimeAttack": {
+          "type": "number"
+        },
+        "bestDaily": {
+          "type": "number"
+        },
+        "bestClassicTile": {
+          "type": "number"
+        },
+        "bestSprintTile": {
+          "type": "number"
+        },
+        "bestMarathonTile": {
+          "type": "number"
+        },
+        "bestTimeAttackTile": {
+          "type": "number"
+        },
+        "bestDailyTile": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "photoURL",
+        "bestScore",
+        "highestTile",
+        "totalGames",
+        "totalWins",
+        "dailyStreak",
+        "bestClassic",
+        "bestSprint",
+        "bestMarathon",
+        "bestTimeAttack",
+        "bestDaily",
+        "bestClassicTile",
+        "bestSprintTile",
+        "bestMarathonTile",
+        "bestTimeAttackTile",
+        "bestDailyTile",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GameRun": {
+      "title": "GameRun",
+      "description": "A single completed game record stored privately under the owning user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["classic", "sprint", "marathon", "time_attack", "daily"]
+        },
+        "score": {
+          "type": "number"
+        },
+        "maxTile": {
+          "type": "number"
+        },
+        "moves": {
+          "type": "number"
+        },
+        "won": {
+          "type": "boolean"
+        },
+        "durationSec": {
+          "type": "number"
+        },
+        "dailyNumber": {
+          "type": "number"
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "mode",
+        "score",
+        "maxTile",
+        "moves",
+        "won",
+        "durationSec",
+        "dailyNumber",
+        "completedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Owner-only private account data and preferences."
+    },
+    "/users/{uid}/runs/{runId}": {
+      "schema": { "$ref": "#/entities/GameRun" },
+      "description": "Owner-only completed game records."
+    },
+    "/players/{uid}": {
+      "schema": { "$ref": "#/entities/PlayerProfile" },
+      "description": "Public non-PII leaderboard profile and aggregate per-mode records."
+    }
+  }
+}

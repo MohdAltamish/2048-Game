@@ -1,0 +1,6 @@
+{
+  "name": "2048 Studio",
+  "description": "A modern, tactile 2048 puzzle studio with Daily Challenges, Classic 4x4, 3x3 Sprint, 5x5 Marathon, Time Attack, power-ups, and leaderboard stats.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

@@ -1,0 +1,185 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  /* Fonts */
+  --font-display: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-headline: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-title: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: var(--font-geist-sans), "Geist", system-ui, sans-serif;
+  --font-label: var(--font-geist-sans), "Geist", system-ui, sans-serif;
+  --font-tile: var(--font-geist-mono), "Geist Mono", ui-monospace, monospace;
+  --font-metric: var(--font-geist-mono), "Geist Mono", ui-monospace, monospace;
+
+  /* Tile Palette (identical tactile ramp in Stitch) */
+  --color-tile-2: #FFFFFF;
+  --color-on-tile-2: #373229;
+  --color-tile-4: #F6ECE2;
+  --color-on-tile-4: #373229;
+  --color-tile-8: #FFDBCF;
+  --color-on-tile-8: #370E01;
+  --color-tile-16: #E4997F;
+  --color-on-tile-16: #370E01;
+  --color-tile-32: #C57F67;
+  --color-on-tile-32: #1E1B17;
+  --color-tile-64: #8B4F3A;
+  --color-on-tile-64: #FFF7F5;
+  --color-tile-128: #D1E5F9;
+  --color-on-tile-128: #081D2C;
+  --color-tile-256: #9AADC1;
+  --color-on-tile-256: #081D2C;
+  --color-tile-512: #4E6172;
+  --color-on-tile-512: #F6F9FF;
+  --color-tile-1024: #4C6557;
+  --color-on-tile-1024: #E6FFEE;
+  --color-tile-2048: #373229;
+  --color-on-tile-2048: #FFF8F2;
+
+  /* Semantic Surface & Accent Tokens (driven by :root / .dark) */
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+  --color-secondary: var(--secondary);
+  --color-on-secondary: var(--on-secondary);
+  --color-secondary-container: var(--secondary-container);
+  --color-on-secondary-container: var(--on-secondary-container);
+  --color-tertiary: var(--tertiary);
+  --color-on-tertiary: var(--on-tertiary);
+  --color-tertiary-container: var(--tertiary-container);
+  --color-on-tertiary-container: var(--on-tertiary-container);
+  --color-error: var(--error);
+  --color-on-error: var(--on-error);
+  --color-surface: var(--surface);
+  --color-on-surface: var(--on-surface);
+  --color-surface-dim: var(--surface-dim);
+  --color-surface-lowest: var(--surface-container-lowest);
+  --color-surface-low: var(--surface-container-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-high: var(--surface-container-high);
+  --color-surface-highest: var(--surface-container-highest);
+  --color-surface-variant: var(--surface-variant);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+}
+
+:root {
+  --primary: #8B4F3A;
+  --on-primary: #FFF7F5;
+  --primary-container: #F3A68C;
+  --on-primary-container: #5A2815;
+  --secondary: #4E6172;
+  --on-secondary: #F6F9FF;
+  --secondary-container: #D1E5F9;
+  --on-secondary-container: #415464;
+  --tertiary: #4C6557;
+  --on-tertiary: #E6FFEE;
+  --tertiary-container: #DBF8E5;
+  --on-tertiary-container: #476052;
+  --error: #A83836;
+  --on-error: #FFF7F6;
+  --surface: #FFF8F2;
+  --surface-dim: #E2D9CC;
+  --surface-container-lowest: #FFFFFF;
+  --surface-container-low: #FBF2E9;
+  --surface-container: #F6ECE2;
+  --surface-container-high: #F0E7DC;
+  --surface-container-highest: #EBE1D4;
+  --on-surface: #373229;
+  --surface-variant: #EBE1D4;
+  --on-surface-variant: #655E54;
+  --outline: #817A6F;
+  --outline-variant: #BAB1A5;
+}
+
+.dark {
+  --primary: #F9B7A1;
+  --on-primary: #603425;
+  --primary-container: #764635;
+  --on-primary-container: #FFDCD0;
+  --secondary: #B5C9DD;
+  --on-secondary: #2F4252;
+  --secondary-container: #2A3D4D;
+  --on-secondary-container: #AEC2D5;
+  --tertiary: #B8DFC6;
+  --on-tertiary: #1D3528;
+  --tertiary-container: #2F473A;
+  --on-tertiary-container: #D6F2E0;
+  --error: #FA746F;
+  --on-error: #490006;
+  --surface: #100E0A;
+  --surface-dim: #100E0A;
+  --surface-container-lowest: #16130E;
+  --surface-container-low: #1A1610;
+  --surface-container: #1D1913;
+  --surface-container-high: #231F18;
+  --surface-container-highest: #2A251D;
+  --on-surface: #EEE4D7;
+  --surface-variant: #2A251D;
+  --on-surface-variant: #B2AA9E;
+  --outline: #7C746A;
+  --outline-variant: #4D473E;
+}
+
+html,
+body {
+  background-color: var(--surface);
+  color: var(--on-surface);
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Crisp focus rings for keyboard navigation */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Tile appearance & merge feedback respecting reduced motion */
+@keyframes tile-pop {
+  0% {
+    transform: scale(0.84);
+    opacity: 0.4;
+  }
+  70% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes tile-merge {
+  0% {
+    transform: scale(0.95);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-tile-pop {
+  animation: tile-pop 160ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+.animate-tile-merge {
+  animation: tile-merge 170ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tile-pop,
+  .animate-tile-merge {
+    animation: none;
+  }
+}
